@@ -1,0 +1,76 @@
+.env
+# -----------------------------
+# PYTHON
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# -----------------------------
+# API KEYS / SECRETS
+# -----------------------------
+.env
+.env.*
+*.key
+
+# -----------------------------
+# MACOS
+# -----------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# -----------------------------
+# NOTEBOOK / COLAB
+# -----------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# -----------------------------
+# VECTOR DATABASE / DATA FILES
+# (Do NOT push embeddings to git)
+# -----------------------------
+data/
+vector_store/
+*.sqlite3
+*.db
+*.parquet
+
+# -----------------------------
+# LANGCHAIN / CACHE / TEMP
+# -----------------------------
+.cache/
+tmp/
+temp/
+
+# -----------------------------
+# LOGS
+# -----------------------------
+*.log
+
+# -----------------------------
+# BUILD / DIST
+# -----------------------------
+build/
+dist/
+*.egg-info/
+
+# -----------------------------
+# PYTEST / COVERAGE
+# -----------------------------
+.pytest_cache/
+.coverage
+
+# -----------------------------
+# GRAPHVIZ OUTPUT
+# -----------------------------
+*.png
+*.svg

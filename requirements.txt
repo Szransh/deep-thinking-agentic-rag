@@ -1,0 +1,44 @@
+# Core LangChain + LangGraph
+langchain
+langgraph
+langchain_openai
+langchain_community
+langchain_text_splitters
+
+python-dotenv
+# Vector DB
+chromadb
+
+# Embeddings / LLM
+openai
+
+# Parsing / Scraping
+beautifulsoup4
+lxml
+requests
+unstructured[html]
+
+# Retrieval
+rank_bm25
+numpy
+
+# Reranking
+sentence-transformers
+
+# Web Search
+tavily-python
+arxiv
+
+# Evaluation
+ragas
+datasets
+pandas
+
+# Visualization / Console
+rich
+
+# SEC + Finance Tools
+sec-api
+
+# Validation / Models
+pydantic
