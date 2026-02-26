@@ -1,145 +1,128 @@
-```md
-# 🧠 DeepThinking Agentic RAG
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![LangGraph](https://img.shields.io/badge/Agent%20Framework-LangGraph-purple)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-Research%20Prototype-orange)
 ![Embeddings](https://img.shields.io/badge/Embeddings-OpenAI-blue)
 ![Retrieval](https://img.shields.io/badge/Retrieval-Hybrid%20RRF-red)
+![Architecture](https://img.shields.io/badge/Design-Agentic%20RAG-black)
+
+# 🧠 DeepThinking Agentic RAG — Elite Architecture Edition
+
+DeepThinking Agentic RAG is a research-grade implementation of a **planner-driven, multi-step Retrieval-Augmented Generation (RAG)** system designed for deep analytical reasoning across structured financial filings and live web intelligence.
+
+Unlike traditional single-pass RAG pipelines, this architecture introduces structured planning, adaptive routing, hybrid retrieval, precision reranking, and iterative reflection to support complex analytical workflows.
 
 ---
 
-## ✨ Overview
+# ✨ Overview
 
-**DeepThinking Agentic RAG** is a research-oriented implementation of a **planner-driven, multi-step Retrieval-Augmented Generation system** designed for deep analytical reasoning across structured financial filings and live web intelligence.
+DeepThinking Agentic RAG moves beyond basic question-answering systems.
 
-Unlike traditional single-pass RAG pipelines, this system introduces:
+Instead of performing a single retrieval and generation step, the system behaves more like a research analyst:
 
-- Structured planning agents
-- Adaptive retrieval supervision
-- Hybrid semantic + keyword search
-- Cross-encoder reranking
-- Iterative reasoning with reflection
-- Policy-based termination
-- Automated evaluation using RAGAs
+Plan → Retrieve → Reflect → Decide → Iterate → Synthesize
 
-The goal is to explore how agentic reasoning architectures can improve **multi-hop retrieval, evidence grounding, and analytical synthesis**.
+The architecture is designed to support multi-hop reasoning, structured research tasks, and grounded analytical outputs.
 
 ---
 
-## 🔬 Research Motivation
+# 🧭 Philosophy
 
-Standard RAG systems often struggle with:
+Traditional RAG answers questions.
 
-- multi-step reasoning
-- dynamic context selection
-- query reformulation
-- retrieval drift
-- structured documents (e.g., SEC filings)
+DeepThinking Agentic RAG conducts research.
 
-This project proposes a **Deep Thinking Loop** where the agent behaves like a research analyst:
-
-1. Decompose a complex question into sub-questions  
-2. Choose appropriate tools dynamically  
-3. Retrieve and refine evidence iteratively  
-4. Reflect on findings  
-5. Decide whether to continue or finalize  
+The system decomposes complex problems into smaller analytical steps, retrieves targeted evidence, evaluates progress, and produces a final grounded synthesis.
 
 ---
 
-## 🧱 Architecture Overview
+# 🔬 Research Motivation
 
-```
+Standard RAG pipelines often struggle with:
 
-User Query
-│
-▼
-🧠 Planner Agent
-│
-▼
-🔀 Tool Router
-├── Internal 10-K Retrieval
-└── Web Search (Tavily)
-│
-▼
-🎯 Cross-Encoder Reranker
-│
-▼
-✂️ Context Distiller
-│
-▼
-🤔 Reflection Agent
-│
-▼
-🚦 Policy Agent (Continue / Finish)
-│
-▼
-✅ Final Answer Generator
+* Multi-hop reasoning across documents
+* Context fragmentation in long filings
+* Retrieval drift and irrelevant passages
+* Highly structured financial documents
+* Dynamic external information sources
 
-```
+DeepThinking Agentic RAG introduces a **Deep Thinking Loop**, allowing an agent to:
+
+1. Decompose complex questions into logical sub-steps
+2. Dynamically select tools (internal filings or web intelligence)
+3. Retrieve and refine evidence iteratively
+4. Reflect on intermediate findings
+5. Decide when sufficient grounding has been achieved
 
 ---
 
-## ⚙️ Core Components
+# 🧱 Architecture Overview
 
-### 🧠 Planner Agent
-Creates a structured multi-step research plan.
+The system is organized into layered components:
 
-Each step defines:
-- sub-question
-- keywords
-- target tool
-- likely document section
+User Query → Planner Agent → Tool Router → Retrieval Layer → Reranker → Context Distiller → Reflection Agent → Policy Agent → Final Answer Generator
 
----
+Key architectural layers include:
 
-### 🔎 Retrieval Layer
-
-Hybrid retrieval combines:
-
-| Method | Purpose |
-|---|---|
-| Vector Search (Chroma) | semantic similarity |
-| BM25 | exact keyword retrieval |
-| RRF Fusion | robust ranking |
-
-Financial filings contain both structured headers and dense narrative text — hybrid retrieval ensures recall and precision.
+* Planning Layer
+* Retrieval Layer
+* Semantic Precision Layer
+* Reflection and Policy Layer
+* Output Synthesis Layer
 
 ---
 
-### 🎯 Cross-Encoder Reranking
+# ⚙️ Core System Components
 
-Model:
-```
+## 🧠 Planner Agent
+
+The Planner Agent creates a structured research plan by:
+
+* Defining sequential sub-questions
+* Selecting the appropriate tool for each step
+* Suggesting relevant filing sections
+
+This transforms an ambiguous user request into an executable analytical pipeline.
+
+---
+
+## 🔎 Hybrid Retrieval Layer
+
+Financial filings require both semantic and lexical retrieval.
+
+The hybrid retrieval system combines:
+
+* Vector Search (ChromaDB with OpenAI embeddings) for semantic recall
+* BM25 ranking for exact terminology matching
+* Reciprocal Rank Fusion (RRF) to merge results
+
+This reduces both semantic drift and keyword blindness.
+
+---
+
+## 🎯 Cross-Encoder Reranking
+
+Model used:
 
 cross-encoder/ms-marco-MiniLM-L-6-v2
 
-```
-
-Used to:
-
-- score semantic relevance at the sentence level
-- improve grounding before generation
+Vector retrieval gathers broad candidates, while the cross-encoder performs deep semantic scoring to select only high-signal passages for downstream reasoning.
 
 ---
 
-### 🤖 Adaptive Retrieval Supervisor
+## ✂️ Context Distiller
 
-A reasoning agent decides whether to use:
+The Context Distiller compresses retrieved passages into a concise structured narrative:
 
-- vector search
-- keyword search
-- hybrid search
-
-based on query structure.
+* Removes redundancy
+* Preserves critical signals
+* Reduces prompt overload
 
 ---
 
-### 🔁 Reflection Loop
+## 🤔 Reflection Agent
 
-Maintains structured research memory:
-
-```
+After each reasoning step, the system records structured memory:
 
 PastStep:
 
@@ -147,53 +130,51 @@ PastStep:
 * summary
 * retrieved_docs
 
-```
-
-Each iteration improves future retrieval context.
+Reflection enables cumulative reasoning rather than isolated retrieval events.
 
 ---
 
-### 🚦 Policy Agent
+## 🚦 Policy Agent
 
-Evaluates research progress and decides:
+The Policy Agent determines whether the system should continue researching or finalize the answer.
 
-```
+Possible outcomes:
 
-CONTINUE_PLAN
-or
-FINISH
+* CONTINUE_PLAN
+* FINISH
 
-```
-
-Prevents infinite loops and ensures efficient reasoning.
+This prevents infinite loops and simulates analytical judgment.
 
 ---
 
-## 📊 Evaluation Framework
+## ✅ Final Answer Generator
 
-Evaluation is performed using **RAGAs**, measuring:
+The final stage synthesizes findings into:
 
-- Context Precision
-- Context Recall
-- Faithfulness
-- Answer Correctness
+* Multi-paragraph grounded analysis
+* Cross-source reasoning
+* Evidence-based conclusions
 
-The system compares:
+---
 
-```
+# 📊 Evaluation Framework
+
+The system uses the RAGAs evaluation suite with the following metrics:
+
+* Faithfulness
+* Context Precision
+* Context Recall
+* Answer Correctness
+
+Evaluation compares:
 
 Baseline RAG vs DeepThinking Agentic RAG
 
-```
-
-to quantify improvements.
-
 ---
 
-## 📁 Project Structure
+# 📁 Repository Structure
 
 ```
-
 deepthinking-agentic-rag/
 │
 ├── app.py
@@ -201,47 +182,40 @@ deepthinking-agentic-rag/
 ├── requirements.txt
 ├── .env.example
 │
-├── agents/
-├── ingestion/
-├── retrieval/
-├── graph/
-└── evaluation/
-
-````
+├── agents/        # Planner, Policy, Reflection, Supervisor
+├── ingestion/     # 10-K parsing pipeline
+├── retrieval/     # Hybrid search + reranker
+├── graph/         # LangGraph orchestration
+└── evaluation/    # RAGAs evaluation
+```
 
 ---
 
-## 🚀 Quick Start
+# 🚀 Quick Start
 
-### 1️⃣ Clone Repository
+## 1️⃣ Clone Repository
 
-```bash
-git clone https://github.com/<your-username>/deepthinking-agentic-rag.git
+```
+git clone https://github.com/Szransh/deepthinking-agentic-rag.git
 cd deepthinking-agentic-rag
-````
+```
 
----
+## 2️⃣ Create Environment (Python 3.11+)
 
-### 2️⃣ Create Virtual Environment (Python 3.11+)
-
-```bash
+```
 python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
----
+## 3️⃣ Install Dependencies
 
-### 3️⃣ Install Dependencies
-
-```bash
+```
 pip install -r requirements.txt
 ```
 
----
+## 4️⃣ Configure API Keys
 
-### 4️⃣ Add API Keys
-
-Create `.env` in project root:
+Create a `.env` file:
 
 ```
 OPENAI_API_KEY=
@@ -249,82 +223,51 @@ LANGSMITH_API_KEY=
 TAVILY_API_KEY=
 ```
 
-Keys are automatically loaded via environment variables.
+## 5️⃣ Run Application
 
----
-
-### 5️⃣ Run the System
-
-```bash
+```
 python app.py
 ```
 
-The system will:
+Execution pipeline:
 
-* download NVIDIA 10-K filing
-* build vector and hybrid retrieval indexes
-* execute multi-step reasoning graph
-* generate final grounded answer
-* run RAGAs evaluation
+1. Downloads NVIDIA 10-K filing
+2. Builds hybrid retrieval index
+3. Executes reasoning graph
+4. Generates grounded analytical answer
+5. Runs RAGAs evaluation
 
 ---
 
-## 🧪 Example Query
+# 🧪 Example Analytical Query
 
-```
-Based on NVIDIA's 2023 10-K filing, identify their key risks related to competition.
+Based on NVIDIA's 2023 10-K filing, identify competition risks.
 Then analyze AMD's 2024 AI chip strategy and explain how it impacts NVIDIA.
-```
 
 ---
 
-## 🧠 Design Principles
+# 🧩 Design Principles
 
-* Explicit reasoning over implicit chain-of-thought
-* Retrieval as a decision-making process
-* Iterative evidence synthesis
+* Retrieval as decision-making
+* Explicit structured reasoning
+* Iterative synthesis over single-pass generation
 * Modular agent architecture
 * Research reproducibility
 
 ---
 
-## 📈 Why Hybrid Retrieval?
+# 🔐 Security
 
-Financial documents mix:
+API keys are loaded through environment variables.
 
-* structured headings (`ITEM 1A`)
-* narrative analysis
-* exact terminology
-
-Hybrid retrieval mitigates:
-
-```
-semantic drift
-+
-keyword blindness
-```
+Never commit secrets or `.env` files to version control.
 
 ---
 
-## 🔐 Security
-
-API keys are never stored in code.
-
-They are loaded from:
-
-```
-.env
-```
-
-Ensure `.env` is listed in `.gitignore`.
-
----
-
-## 🧩 Key Dependencies
+# 📦 Key Dependencies
 
 * LangGraph
 * LangChain
-* OpenAI
 * ChromaDB
 * Sentence Transformers
 * RAGAs
@@ -333,26 +276,24 @@ Ensure `.env` is listed in `.gitignore`.
 
 ---
 
-## 🧑‍🔬 Future Research Directions
+# 📈 Future Research Directions
 
-Potential enhancements:
-
-* multi-document planning agents
-* financial knowledge graph augmentation
-* retrieval confidence weighting
-* self-critique and verification loops
-* streaming reasoning traces
-* long-term agent memory
+* Multi-document planning graphs
+* Long-term reasoning memory
+* Knowledge-graph augmentation
+* Retrieval confidence calibration
+* Self-critique loops
+* Streaming reasoning traces
 
 ---
 
-## 📄 License
+# 📄 License
 
 MIT License.
 
 ---
 
-## ⭐ Acknowledgements
+# ⭐ Acknowledgements
 
 This project builds upon:
 
@@ -363,11 +304,6 @@ This project builds upon:
 
 ---
 
-## 💡 Author Notes
+# 🧑‍🔬 Closing Note
 
-This repository represents an exploration into **deep-thinking agentic RAG architectures**, bridging structured reasoning with adaptive retrieval and iterative synthesis.
-
-The system is designed as a research prototype demonstrating how modern LLM agents can move beyond single-shot retrieval into **multi-step analytical workflows**.
-
-```
-```
+DeepThinking Agentic RAG demonstrates how modern LLM systems can evolve from passive retrieval pipelines into structured analytical research agents by combining planning, adaptive retrieval, and iterative reasoning to produce grounded, high-confidence synthesis.
