@@ -1,3 +1,4 @@
+# 🧠 DeepThinking Agentic RAG
 ![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
 ![LangGraph](https://img.shields.io/badge/Agent%20Framework-LangGraph-purple)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -6,7 +7,6 @@
 ![Retrieval](https://img.shields.io/badge/Retrieval-Hybrid%20RRF-red)
 ![Architecture](https://img.shields.io/badge/Design-Agentic%20RAG-black)
 
-# 🧠 DeepThinking Agentic RAG — Elite Architecture Edition
 
 DeepThinking Agentic RAG is a research-grade implementation of a **planner-driven, multi-step Retrieval-Augmented Generation (RAG)** system designed for deep analytical reasoning across structured financial filings and live web intelligence.
 
